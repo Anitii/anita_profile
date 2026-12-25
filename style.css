@@ -28,6 +28,8 @@ p, li { text-wrap: pretty; }
 .day { background-image: url(assets/light.webp); background-position: center; }
 .tide { -webkit-mask: linear-gradient(transparent 46%, #000 64%); mask: linear-gradient(transparent 46%, #000 64%); }
 .gl .tide { background: none; -webkit-mask: none; mask: none; }
+.tide::after { content: ""; position: absolute; inset: 72% 0 -2px; background: linear-gradient(transparent, #04282B 94%); }
+html:not(.intro) .hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 8px; background: #04282B; }
 .day canvas, .tide canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .portrait { position: absolute; top: 5svh; left: 50%; width: min(86vw, 45svh); height: auto; max-width: none; margin-left: calc(min(86vw, 45svh) / -2); }
 .front { position: absolute; inset: auto 0 0; padding: 0 var(--gutter) max(26px, env(safe-area-inset-bottom)); }
@@ -67,7 +69,8 @@ h1 span { display: inline-block; }
 .edu dd { margin: 1px 0 0; font-family: var(--serif); font-size: min(4.7vw, 21px); line-height: 1.25; }
 
 /* ---------- A note on the water ---------- */
-.hello { overflow: clip; background: linear-gradient(#04282B, rgb(4 40 43 / .45) 45%, rgb(4 40 43 / .8)), url(assets/deep.webp) center / cover; padding: 84px var(--gutter) 110px; }
+.hello { overflow: clip; margin-top: -4px; background: #04282B; padding: 84px var(--gutter) 250px; }
+.hello::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(4 40 43 / .75), rgb(4 40 43 / .45) 45%, rgb(4 40 43 / .8)), url(assets/deep.webp) center / cover; -webkit-mask: linear-gradient(transparent 3px, #000 260px); mask: linear-gradient(transparent 3px, #000 260px); }
 .note {
   position: relative; max-width: 440px; margin-inline: auto; padding: 30px 24px 22px; rotate: -1.4deg; border-radius: 3px; background: #FBFEFD;
   box-shadow: 0 2px 3px rgb(2 20 22 / .35), 0 22px 38px rgb(2 20 22 / .45);
@@ -76,17 +79,29 @@ h1 span { display: inline-block; }
 .note::before { content: ""; position: absolute; left: 26px; top: -12px; width: 78px; height: 24px; rotate: -4deg; background: rgb(188 244 235 / .85); }
 .note img { float: right; width: 116px; height: 116px; margin: -52px -36px 12px 16px; border: 5px solid #fff; rotate: 4deg; box-shadow: 0 3px 12px rgb(2 20 22 / .35); }
 .note p + p { margin-top: .75em; }
+.note .hi { font-style: italic; font-size: 1.16em; line-height: 1.3; color: var(--teal); }
+.note .face { white-space: nowrap; color: var(--teal); }
 .note .sign { margin-top: .8em; font-style: italic; font-size: 21px; line-height: 1.3; color: var(--teal); text-align: right; }
 .motion .note:not(.wait) { animation: float 7s 1s ease-in-out infinite; }
 .motion .note.wait { transform: translateY(90px) rotate(9deg); }
 @keyframes float { 50% { transform: translateY(-9px) rotate(1.1deg); } }
 
+/* ---------- The shore: deep water thins out into the pale part of the page ---------- */
+.shore {
+  position: relative; isolation: isolate; --k: 1; margin-top: calc(-190px * var(--k)); padding-top: calc(250px * var(--k));
+  background: linear-gradient(rgb(16 92 91 / 0), rgb(24 112 109 / .3) calc(50px * var(--k)), rgb(60 152 145 / .7) calc(100px * var(--k)), rgb(112 196 187 / .94) calc(145px * var(--k)), #93DBD1 calc(180px * var(--k)), #C6F0E9 calc(240px * var(--k)), var(--mist) calc(340px * var(--k)));
+}
+.shallows { position: absolute; z-index: -1; inset: 0; }
+.shallows > div { position: sticky; top: 0; height: 100vh; opacity: .34; background: url(assets/light.webp) center / cover; -webkit-mask: linear-gradient(transparent 6%, #000 34%, #000 66%, transparent); mask: linear-gradient(transparent 6%, #000 34%, #000 66%, transparent); }
+
 /* ---------- Experience ---------- */
-.path { background: var(--mist); padding-block: 0 100px; }
+.path { padding-bottom: 100px; }
 .path header {
   position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline;
-  margin-inline: calc(var(--gutter) * -1); padding: 26px var(--gutter) 14px; background: var(--mist);
+  margin-inline: calc(var(--gutter) * -1); padding: 26px var(--gutter) 14px;
 }
+.path header::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -22px; background: linear-gradient(var(--mist) 72%, rgb(237 252 249 / 0)); transition: opacity .3s; }
+.motion .path header:not(.stuck)::before { opacity: 0; }
 .path h2 { font-size: 36px; line-height: 1.1; letter-spacing: -.02em; }
 .where { font: 400 24px/1 var(--serif); color: var(--teal); font-variant-numeric: lining-nums; }
 .where.swap { animation: swap .45s var(--out); }
@@ -111,7 +126,7 @@ h1 span { display: inline-block; }
 .path ul li::before { content: ""; position: absolute; left: 0; top: .68em; width: 7px; height: 2px; background: var(--teal); }
 
 .motion .path ol > li > * { transition: opacity .5s, transform .7s var(--out), border-color .4s, filter .5s; }
-.motion .path .later > * { opacity: .32; transform: translateX(22px); }
+.motion .path .later > * { opacity: .42; transform: translateX(22px); }
 .motion .path .later .logo { opacity: 1; transform: scale(.78); border-color: #A6D9D1; }
 .motion .path .later .logo img { opacity: .45; filter: grayscale(1); }
 .motion .path .here .logo { transform: scale(1.1); }
@@ -119,7 +134,7 @@ h1 span { display: inline-block; }
 @keyframes pulse { from { transform: scale(1.1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
 
 /* ---------- Outside work ---------- */
-.off { background: var(--mist); overflow-x: clip; }
+.off { overflow-x: clip; }
 .words { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1120px; margin-inline: auto; padding-inline: var(--gutter); }
 .words h2 { font: 500 14px/1.4 var(--sans); color: var(--teal); }
 .words ul { margin-top: 4px; }
@@ -127,13 +142,15 @@ h1 span { display: inline-block; }
 .motion .words li { transform: translateX(calc(var(--s, 0) * -1px)); opacity: var(--o, 1); }
 
 .city {
-  height: clamp(280px, 50vw, 600px); background: url(assets/taipei.webp) 78% bottom / cover var(--mist);
+  height: clamp(360px, 50vw, 640px); background: url(assets/taipei.webp) 78% bottom / cover;
   -webkit-mask: linear-gradient(transparent, #000 45%); mask: linear-gradient(transparent, #000 45%); 
 }
-main { background: var(--mist); }
+main { background: #04282B; }
 
 /* ---------- Footer ---------- */
-footer { background: linear-gradient(rgb(4 40 43 / .35), rgb(4 40 43 / .8)), url(assets/deep.webp) center 40% / cover var(--ink); color: #fff; padding-block: 84px max(28px, env(safe-area-inset-bottom)); }
+footer { margin-top: -170px; color: #fff; padding-block: 220px max(28px, env(safe-area-inset-bottom)); }
+footer::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(4 40 43 / .35), rgb(4 40 43 / .8)), url(assets/deep.webp) center 40% / cover var(--ink); }
+footer::before, footer .snow { -webkit-mask: linear-gradient(transparent, rgb(0 0 0 / .3) 60px, rgb(0 0 0 / .8) 130px, #000 190px); mask: linear-gradient(transparent, rgb(0 0 0 / .3) 60px, rgb(0 0 0 / .8) 130px, #000 190px); }
 footer h2 { font-size: min(14.4vw, 104px); line-height: 1.05; letter-spacing: -.035em; }
 footer .links { max-width: 460px; margin-top: 30px; }
 footer small { display: block; margin-top: 72px; font-size: 13px; color: var(--aqua); }
@@ -160,12 +177,14 @@ footer small a { text-decoration: underline; text-underline-offset: 3px; }
   .front .links { margin-top: 44px; }
   .links a { height: 64px; padding-inline: 20px; font-size: 17px; }
   .edu { font-size: 15px; }
-  .hello { padding-block: 130px 160px; }
+  .hello { padding-block: 130px 420px; }
   .note { max-width: 500px; padding: 38px 38px 28px; font-size: 17.5px; }
   .note img { width: 148px; height: 148px; margin: -72px -72px 14px 22px; }
-  .path { padding-block: 120px 150px; }
+  .shore { --k: 1.7; }
+  .path { padding-bottom: 150px; }
   .path .wrap { display: grid; grid-template-columns: 1fr 1.7fr; column-gap: 6vw; }
   .path header { display: block; top: 22vh; align-self: start; margin: 0; padding: 0; }
+  .path header::before { content: none; }
   .path h2 { font-size: 56px; }
   .where { margin-top: 10px; font-size: min(11vw, 150px); letter-spacing: -.05em; color: var(--teal); }
   .path ol { margin-top: 8px; }
@@ -176,10 +195,10 @@ footer small a { text-decoration: underline; text-underline-offset: 3px; }
   .words { grid-template-columns: 240px 240px; }
   .words li { font-size: 26px; }
   .city { background-position: center bottom; margin-top: 40px; }
-  footer { padding-top: 130px; }
+  footer { padding-top: 260px; }
 }
 
-/* ---------- Snow over the dark water ---------- */
+/* ---------- Snow ---------- */
 .hello, footer { position: relative; isolation: isolate; }
 .snow { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
 .snow svg { position: absolute; top: -30px; left: var(--l); width: var(--w); height: var(--w); color: #fff; opacity: var(--a); animation: fall var(--d) var(--w0) linear infinite; }

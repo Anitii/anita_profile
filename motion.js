@@ -50,7 +50,7 @@
     /* ---------- Water: ripples follow the finger or the mouse ---------- */
     const MAX = 12;
     const drops = [];
-    const splash = (x, y, power) => { // x, y are 0–1 inside the hero
+    const splash = (x, y, power) => { // x, y are 0–1 inside the canvas
       drops.push({ x, y, power, at: performance.now() });
       if (drops.length > MAX) drops.shift();
     };
@@ -204,7 +204,7 @@
     /* ---------- Timeline: "you are here" ---------- */
     const line = $('.path ol');
     const stops = [...line.children];
-    const where = $('.where');
+    const where = $('.where'), head = $('.path header');
     const words = $$('.words li');
     const update = () => {
       const vh = innerHeight, mark = vh * .6;
@@ -213,6 +213,7 @@
       let here = -1;
       stops.forEach((li, i) => { if (li.getBoundingClientRect().top + 27 <= mark) here = i; });
       stops.forEach((li, i) => { li.classList.toggle('later', i > here); li.classList.toggle('here', i === here); });
+      head.classList.toggle('stuck', head.getBoundingClientRect().top <= 1);
       const time = stops[Math.max(here, 0)].querySelector('time').textContent;
       const label = time.match(/\d{4}/)[0];
       if (where.textContent !== label) {
